@@ -9,24 +9,16 @@
 <meta property="og:title" content="White Rabbit">
 <meta property="og:description" content="Follow the white rabbit. NoSpoon's private community.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FF080C'/%3E%3Cg fill='%23fff'%3E%3Crect x='30' y='14' width='16' height='16'/%3E%3Crect x='56' y='14' width='16' height='16'/%3E%3Crect x='34' y='38' width='15' height='15'/%3E%3Crect x='53' y='38' width='15' height='15'/%3E%3Ccircle cx='51' cy='73' r='16'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* Lettera Text (Lineto) loads only from fonts installed on the viewer's own computer.
-     No font file is hosted here. Once you have a Lineto web licence, add the licensed
-     .woff2 files to src below. Everyone else sees Inter. */
-  @font-face { font-family: 'Lettera Text'; font-weight: 500; src: local('Lettera Text Medium'), local('LetteraText-Medium'), local('Lettera Text Trial Medium'), local('LetteraTextTrial-Medium'); }
-  @font-face { font-family: 'Lettera Text'; font-weight: 400; src: local('Lettera Text Regular'), local('LetteraText-Regular'), local('Lettera Text Trial Regular'), local('LetteraTextTrial-Regular'); }
-
-  /* Form font: Gen Interface JP by Yamato Iizuka, SIL Open Font License 1.1 (free to host).
+  /* Site font: Gen Interface JP by Yamato Iizuka, SIL Open Font License 1.1 (free to host).
      Trimmed to Latin characters so it loads fast. Upload the fonts/ folder next to index.html. */
   @font-face { font-family: 'Gen Interface JP'; font-weight: 400; font-display: swap; src: url('fonts/GenInterfaceJP-Regular.woff') format('woff'); }
   @font-face { font-family: 'Gen Interface JP'; font-weight: 500; font-display: swap; src: url('fonts/GenInterfaceJP-Medium.woff') format('woff'); }
 
-  /* Two colours: White Rabbit red and white. --ink is the same red one shade deeper,
-     used only for text sitting on white (the button), so it stays readable. */
-  :root { --red: #FF080C; --ink: #E00509; --white: #FFFFFF; --ease: cubic-bezier(.2,.7,.2,1); }
+  /* Two colours: White Rabbit red and white. The background fades from red to --red-soft
+     top to bottom. --ink is the same red one shade deeper, used only for text sitting on
+     white (the button), so it stays readable. */
+  :root { --red: #FF080C; --red-soft: #F2575A; --ink: #E00509; --white: #FFFFFF; --ease: cubic-bezier(.2,.7,.2,1); }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
@@ -34,9 +26,10 @@
     min-height: 100svh;
     display: flex;
     flex-direction: column;
-    background: var(--red);
+    background: var(--red) linear-gradient(180deg, var(--red) 0%, var(--red-soft) 100%) no-repeat;
+    background-attachment: fixed;
     color: var(--white);
-    font-family: 'Lettera Text', 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Gen Interface JP', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   ::selection { background: var(--white); color: var(--ink); }
@@ -59,11 +52,14 @@
     border: 0;
     padding: 0;
     color: inherit;
-    cursor: default;
+    cursor: pointer;
     transition: width 500ms var(--ease);
     animation: arrive 900ms var(--ease) both;
   }
-  .rabbit svg { width: 100%; height: auto; display: block; }
+  .rabbit:focus-visible { outline: 3px solid var(--white); outline-offset: 12px; }
+  .rabbit svg { width: 100%; height: auto; display: block; overflow: visible; transform-origin: 50% 100%; }
+  /* Idle: the rabbit breathes, slow and quiet, until someone presses it */
+  body:not(.open):not(.sent):not(.revealed) .rabbit svg { animation: breathe 4s ease-in-out 1s infinite; }
   .follow {
     color: inherit;
     text-decoration: none;
@@ -72,11 +68,15 @@
     letter-spacing: -0.02em;
     line-height: 1.05;
     padding: 8px 4px;
-    border-bottom: 3px solid transparent;
-    transition: border-color 200ms ease;
-    animation: arrive 900ms 200ms var(--ease) both;
+    transition: opacity 200ms ease;
+    display: none;
   }
-  .follow:hover, .follow:focus-visible { border-bottom-color: currentColor; outline: none; }
+  body.revealed .follow { display: inline-block; }
+  /* Typed out like a terminal, with a blinking block cursor */
+  .cursor { display: inline-block; width: .5em; height: .82em; margin-left: .06em; background: currentColor; vertical-align: -0.06em; animation: blink 1.05s steps(1) infinite; }
+  .follow:hover { opacity: .85; }
+  .follow:focus { outline: none; }
+  .follow:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
 
   /* ---------- Invite: one question at a time ---------- */
   .invite, .done { display: none; }
@@ -90,7 +90,6 @@
     margin: auto 0;               /* centres the question in the space left */
     padding: 48px 0;
     text-align: left;
-    font-family: 'Gen Interface JP', 'Inter', system-ui, sans-serif;
   }
 
   .progress { display: flex; gap: 6px; margin-bottom: 40px; }
@@ -214,6 +213,8 @@
   @keyframes arrive   { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   @keyframes stepIn   { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
   @keyframes stepBack { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: none; } }
+  @keyframes breathe  { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 0 rgba(255,255,255,0)); } 50% { opacity: .7; filter: drop-shadow(0 0 28px rgba(255,255,255,.35)); } }
+  @keyframes blink    { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
   @keyframes shake    { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -226,7 +227,7 @@
 </head>
 <body>
 <main>
-  <button class="rabbit" type="button" aria-label="Back to start" tabindex="-1">
+  <button class="rabbit" type="button" aria-label="Press the white rabbit">
     <svg viewBox="94 57 98 175" aria-hidden="true">
       <g fill="currentColor">
         <rect x="96.5" y="59" width="33" height="33"/>
@@ -238,7 +239,7 @@
     </svg>
   </button>
 
-  <a class="follow" href="#invite">Follow the white rabbit.</a>
+  <a class="follow" href="#invite" aria-label="Follow the white rabbit."><span class="typed" aria-hidden="true"></span><span class="cursor" aria-hidden="true"></span></a>
 
   <section class="invite" id="invite" aria-label="Request an invite">
     <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
@@ -359,21 +360,50 @@
     return true;
   }
 
+  const rabbit = document.querySelector('.rabbit');
+  const LINE = 'Follow the white rabbit.';
+  const typed = document.querySelector('.typed');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let typing = null;
+  function typeLine() {
+    clearInterval(typing);
+    if (still) { typed.textContent = LINE; return; }
+    let n = 0;
+    typed.textContent = '';
+    typing = setInterval(() => {
+      typed.textContent = LINE.slice(0, ++n);
+      if (n >= LINE.length) clearInterval(typing);
+    }, 70);
+  }
+  function reveal() {
+    body.classList.add('revealed');
+    rabbit.setAttribute('aria-label', 'Follow the white rabbit');
+    typeLine();
+    document.querySelector('.follow').focus({ preventScroll: true });
+  }
   function openInvite(e) {
     if (e) e.preventDefault();
-    body.classList.add('open');
+    body.classList.add('revealed', 'open');
+    clearInterval(typing);
+    typed.textContent = LINE;
+    rabbit.setAttribute('aria-label', 'Back to start');
     history.replaceState(null, '', '#invite');
     show(0);
   }
   function closeInvite() {
     if (!body.classList.contains('open') || body.classList.contains('sent')) return;
     body.classList.remove('open');
+    rabbit.setAttribute('aria-label', 'Follow the white rabbit');
     history.replaceState(null, '', location.pathname);
     document.querySelector('.follow').focus({ preventScroll: true });
   }
 
   document.querySelector('.follow').addEventListener('click', openInvite);
-  document.querySelector('.rabbit').addEventListener('click', closeInvite);
+  rabbit.addEventListener('click', () => {
+    if (body.classList.contains('sent')) return;
+    if (body.classList.contains('open')) closeInvite();
+    else if (!body.classList.contains('revealed')) reveal();
+  });
   document.querySelector('.back').addEventListener('click', () => current > 0 ? show(current - 1, true) : closeInvite());
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInvite(); });
 

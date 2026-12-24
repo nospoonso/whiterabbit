@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>White Rabbit</title>
+<link rel="preload" href="fonts/GenInterfaceJP-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Follow the white rabbit.">
+<link rel="canonical" href="https://whiterabbit.nospoon.so/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="White Rabbit">
+<meta property="og:url" content="https://whiterabbit.nospoon.so/">
+<meta property="og:title" content="White Rabbit">
+<meta property="og:description" content="Invite only.">
+<meta property="og:image" content="https://whiterabbit.nospoon.so/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The white rabbit on red with the line Follow the white rabbit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@nospoonwr">
+<meta name="theme-color" content="#FF080C">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<style>
+@font-face{font-family:"Gen Interface JP";font-weight:500;font-display:swap;src:url("fonts/GenInterfaceJP-Medium.woff2") format("woff2")}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:#FF080C;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100svh;position:relative;overflow-x:hidden;color:#fff;font:500 17px/1.4 "Gen Interface JP",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+#bg{position:fixed;z-index:-1;left:0;right:0;top:0;height:100vh;height:100lvh;background:linear-gradient(180deg,#FF080C 0%,#F2575A 100%)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;appearance:none;-webkit-appearance:none}
+button{cursor:pointer}
+svg{display:block;fill:currentColor}
+:focus{outline:none}
+:focus-visible{outline:2px solid #fff;outline-offset:8px}
+input:focus-visible,[tabindex="-1"]:focus-visible{outline:none}
+footer{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:0 24px calc(clamp(20px,2.8vw,36px) + 4px)}
+footer a{width:44px;height:44px;display:grid;place-items:center}
+footer svg{width:21px;height:21px}
+footer .ns{width:26px;height:26px}
+
+:root{--h:clamp(150px,25vh,220px);--ease:cubic-bezier(.65,0,.35,1)}
+.rabbit{position:absolute;left:50%;top:50%;height:var(--h);transform:translate(-50%,-50%);transition:top .7s var(--ease),transform .7s var(--ease)}
+.rabbit svg{height:100%;width:auto;overflow:visible}
+.hd,.e1,.e2{transform-box:view-box;transform-origin:143px 196px}
+.hd{animation:hd .6s cubic-bezier(.34,1.56,.64,1) both}
+.e1{animation:e1 .7s cubic-bezier(.22,1,.36,1) .35s both}
+.e2{animation:e2 .8s cubic-bezier(.22,1,.36,1) .47s both}
+@keyframes hd{from{transform:scale(0)}}
+@keyframes e1{from{transform:translateY(67px);opacity:0}}
+@keyframes e2{from{transform:translateY(120px);opacity:0}}
+.line{position:absolute;left:0;right:0;top:calc(50% + var(--h)/2 - 4px);display:none;text-align:center}
+.line a{display:inline-block;position:relative;padding:12px;font-size:clamp(25px,4.4vw,60px);line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
+.rest{visibility:hidden}
+.cur{display:inline-block;width:0;position:relative}
+.cur::after{content:"";position:absolute;left:.06em;bottom:-.12em;width:.48em;height:.92em;background:#fff}
+.typed-out .cur{display:none}
+.said .rabbit{top:calc(50% - 48px)}
+.said .line{display:block}
+.open .rabbit{top:86px;transform:translate(-50%,-50%) scale(.36)}
+.open .line,.sent .line{display:none}
+form{display:none}
+.open form{display:block}
+.step{display:none;position:absolute;left:0;right:0;top:clamp(168px,32vh,340px);padding:0 24px 120px;text-align:center}
+.step.on{display:block;animation:in .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.q{display:block;font-size:clamp(30px,4.4vw,60px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+.step input{display:block;width:min(100%,520px);margin:clamp(28px,4vh,48px) auto 0;padding:10px 0;border-bottom:2px solid #fff;text-align:center;font-size:clamp(22px,2.2vw,30px);line-height:1.3;caret-color:#fff}
+.step input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 99999s}
+.msg{min-height:24px;margin-top:14px}
+.go{width:64px;height:64px;margin:10px auto 0;display:grid;place-items:center}
+.go svg{width:36px;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.go:hover svg{transform:translateX(5px)}
+.go:disabled{opacity:.5;cursor:default}
+.pick{margin-top:clamp(24px,4vh,44px)}
+.pick button{display:block;margin:0 auto;padding:12px 16px;font-size:clamp(24px,2.6vw,36px);line-height:1.2;letter-spacing:-.02em;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.pick button:hover{transform:scale(1.06)}
+.hp{position:absolute;left:-9999px}
+.done{display:none;position:absolute;left:0;right:0;top:calc(50% + var(--h)/2 - 4px);padding:12px;text-align:center;font-size:clamp(30px,4.4vw,60px);line-height:1.1;letter-spacing:-.03em}
+.sent .done{display:block}
+.sent .rabbit{top:calc(50% - 48px);cursor:default}
+@media(max-height:480px){:root{--h:110px}.open .rabbit{top:40px;transform:translate(-50%,-50%) scale(.45)}.step{top:84px;padding-bottom:90px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<main>
+<button class="rabbit" type="button" aria-label="Press the white rabbit"><svg viewBox="96.5 59 93 171" aria-hidden="true"><rect class="e2" x="96.5" y="59" width="33" height="33"/><rect class="e2" x="156.5" y="59" width="33" height="33"/><rect class="e1" x="104.5" y="112" width="33" height="33"/><rect class="e1" x="148.5" y="112" width="33" height="33"/><circle class="hd" cx="143" cy="196" r="34"/></svg></button>
+<p class="line"><a href="#invite" aria-label="Follow the white rabbit."><span aria-hidden="true"><span class="typed"></span><span class="cur"></span><span class="rest">Follow the white rabbit.</span></span></a></p>
+<form novalidate aria-label="Request an invite">
+<input type="hidden" id="key" name="access_key">
+<input type="hidden" name="subject" value="New White Rabbit invite request">
+<input type="hidden" name="from_name" value="White Rabbit">
+<input type="hidden" id="role" name="role">
+<div class="hp" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+<div class="step">
+<label class="q" for="name" id="name-q">What’s your name?</label>
+<input id="name" name="name" type="text" autocomplete="name" required>
+<p class="msg" aria-live="polite" data-hint=""></p>
+<button class="go" aria-label="Continue"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 6l18 18-18 18-4.2-4.2L32.6 27H4v-6h28.6L21.8 10.2z"/></svg></button>
+</div>
+<div class="step">
+<label class="q" for="email" id="email-q">What’s your email?</label>
+<input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+<p class="msg" aria-live="polite" data-hint=""></p>
+<button class="go" aria-label="Continue"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 6l18 18-18 18-4.2-4.2L32.6 27H4v-6h28.6L21.8 10.2z"/></svg></button>
+</div>
+<div class="step">
+<p class="q" tabindex="-1">Which one are you?</p>
+<div class="pick"><button type="button" value="Builder">Builder</button><button type="button" value="Partner">Partner</button><button type="button" value="Future teammate">Future teammate</button></div>
+</div>
+<div class="step">
+<label class="q" for="bend" id="bend-q">What would you bend?</label>
+<input id="bend" name="what_would_you_bend" type="text" maxlength="200" autocomplete="off" required>
+<p class="msg" aria-live="polite" data-hint=""></p>
+<button class="go" aria-label="Continue"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 6l18 18-18 18-4.2-4.2L32.6 27H4v-6h28.6L21.8 10.2z"/></svg></button>
+</div>
+<div class="step">
+<label class="q" for="link" id="link-q">Where can we see your work?</label>
+<input id="link" name="link" type="text" inputmode="url" autocomplete="url" autocapitalize="off">
+<p class="msg" aria-live="polite" data-hint="You can leave this empty.">You can leave this empty.</p>
+<button class="go" aria-label="Continue"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 6l18 18-18 18-4.2-4.2L32.6 27H4v-6h28.6L21.8 10.2z"/></svg></button>
+</div>
+</form>
+<p class="done" tabindex="-1">We’ll find you.</p>
+</main>
+<footer>
+<a href="https://nospoon.so" aria-label="NoSpoon"><svg class="ns" viewBox="0 0 284 284" aria-hidden="true"><circle cx="142" cy="142" r="31"/><rect x="0" y="125.5" width="33" height="33"/><rect x="53" y="125.5" width="33" height="33"/><rect x="198" y="125.5" width="33" height="33"/><rect x="251" y="125.5" width="33" height="33"/><rect x="125.5" y="0" width="33" height="33"/><rect x="125.5" y="53" width="33" height="33"/><rect x="125.5" y="198" width="33" height="33"/><rect x="125.5" y="251" width="33" height="33"/></svg></a>
+<a href="https://x.com/nospoonwr" aria-label="White Rabbit on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+</footer>
+<script>
+/* The same red gradient, drawn so its shades blend and no lines show. */
+(function(){
+  var bg=document.getElementById('bg'),t;
+  function draw(){
+    var d=window.devicePixelRatio||1,h=Math.round(bg.clientHeight*d),c=document.createElement('canvas'),n=8,m=[0],s=1,i,x,y;
+    while(s<n){var r=[];for(y=0;y<2*s;y++)for(x=0;x<2*s;x++)r.push(4*m[(y%s)*s+x%s]+[[0,2],[3,1]][y<s?0:1][x<s?0:1]);m=r;s*=2}
+    c.width=n;c.height=h;var g=c.getContext('2d');if(!g)return;var p=g.createImageData(n,h),a=[255,8,12],b=[242,87,90];
+    for(y=0;y<h;y++)for(x=0;x<n;x++){i=4*(y*n+x);for(var k=0;k<3;k++)p.data[i+k]=Math.floor(a[k]+(b[k]-a[k])*(y+.5)/h+(m[(y%n)*n+x]+.5)/64);p.data[i+3]=255}
+    g.putImageData(p,0,0);
+    bg.style.background='url('+c.toDataURL()+') 0 0/'+n/d+'px '+h/d+'px,linear-gradient(180deg,#FF080C 0%,#F2575A 100%)';
+  }
+  draw();addEventListener('resize',function(){clearTimeout(t);t=setTimeout(draw,150)});
+})();
+
+/* Invite requests are emailed to you through Web3Forms. Put your key between the quotes. */
+var KEY = 'YOUR_WEB3FORMS_KEY';
+
+(function(){
+  var LINE='Follow the white rabbit.',b=document.body,$=function(q){return document.querySelector(q)};
+  var rabbit=$('.rabbit'),follow=$('.line a'),typed=$('.typed'),rest=$('.rest'),form=$('form'),steps=[].slice.call(document.querySelectorAll('.step')),now=0,timer;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function put(n){typed.textContent=LINE.slice(0,n);rest.textContent=LINE.slice(n);b.classList.toggle('typed-out',n>=LINE.length)}
+  function say(){
+    b.classList.add('said');rabbit.setAttribute('aria-label','White Rabbit');clearInterval(timer);
+    var n=0;if(still)put(LINE.length);else{put(0);timer=setInterval(function(){put(++n);if(n>=LINE.length)clearInterval(timer)},70)}
+    follow.focus({preventScroll:true});
+  }
+  function show(i){
+    now=i;steps.forEach(function(s,n){s.classList.toggle('on',n===i)});msg('');
+    if(i===1){var f=$('#name').value.trim().split(/\s+/)[0];$('#email-q').textContent=f?'What\u2019s your email, '+f+'?':'What\u2019s your email?'}
+    (steps[i].querySelector('input')||steps[i].querySelector('.q')).focus({preventScroll:true});
+  }
+  function url(u){try{history.replaceState(null,'',u)}catch(e){}}
+  function msg(t){var m=steps[now].querySelector('.msg');if(m)m.textContent=t||m.getAttribute('data-hint')||''}
+  function open(e){if(e)e.preventDefault();clearInterval(timer);put(LINE.length);b.classList.add('said','open');rabbit.setAttribute('aria-label','Back');url('#invite');show(now)}
+  function back(){if(now>0)return show(now-1);b.classList.remove('open');rabbit.setAttribute('aria-label','White Rabbit');url(location.pathname)}
+  rabbit.addEventListener('click',function(){if(b.classList.contains('sent'))return;if(b.classList.contains('open'))back();else if(!b.classList.contains('said'))say();else open()});
+  follow.addEventListener('click',open);
+  [].forEach.call(document.querySelectorAll('.pick button'),function(p){p.addEventListener('click',function(){$('#role').value=p.value;show(3)})});
+  function send(){
+    var go=steps[now].querySelector('.go');go.disabled=true;
+    var preview=KEY==='YOUR_WEB3FORMS_KEY';$('#key').value=KEY;
+    var done=function(){b.classList.remove('open');b.classList.add('sent');rabbit.disabled=true;$('.done').focus()};
+    var fail=function(){go.disabled=false;msg('That didn\u2019t send. Try again, or email whiterabbit@nospoon.so.')};
+    if(preview)return location.hostname==='whiterabbit.nospoon.so'?fail():setTimeout(done,500);
+    fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(form)}).then(function(r){return r.json()}).then(function(j){j.success?done():fail()}).catch(fail);
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var i=steps[now].querySelector('input');if(!i)return;i.value=i.value.trim();
+    if(i.required&&!i.value)return i.focus();
+    if(!i.checkValidity()){msg('Check that email.');return i.focus()}
+    now<steps.length-1?show(now+1):send();
+  });
+  if(location.hash==='#invite')open();
+})();
+</script>
+</body>
+</html>
